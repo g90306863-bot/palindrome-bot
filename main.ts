@@ -16,6 +16,7 @@ function longestPalindromeLength(bytes: Buffer, start: number, end: number): num
       bytes[start + i - radius] === bytes[start + i + radius]) radius++;
     odd[i] = radius;
     longest = Math.max(longest, 2 * radius - 1);
+    if (longest === n) return n;
     if (i + radius - 1 > right) {
       left = i - radius + 1;
       right = i + radius - 1;
@@ -31,6 +32,7 @@ function longestPalindromeLength(bytes: Buffer, start: number, end: number): num
       bytes[start + i - radius - 1] === bytes[start + i + radius]) radius++;
     even[i] = radius;
     longest = Math.max(longest, 2 * radius);
+    if (longest === n) return n;
     if (i + radius - 1 > right) {
       left = i - radius;
       right = i + radius - 1;
